@@ -10,13 +10,15 @@ import { installMorphFooter } from "../src/footer.js";
 
 const PROVIDER_ID = "morph";
 
+// Expose only Morph's distinct effort levels; Pi clamps hidden levels to the
+// nearest supported one (minimal → low, medium → high).
 const THINKING_LEVEL_MAP = {
   off: "none",
-  minimal: "low",
+  minimal: null,
   low: "low",
-  medium: "high",
-  high: "xhigh",
-  xhigh: "max",
+  medium: null,
+  high: "high",
+  xhigh: "xhigh",
   max: "max",
 } as const;
 
