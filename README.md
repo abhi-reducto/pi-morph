@@ -4,6 +4,7 @@
 
 Enables `/login morph` in Pi and exposes Morph's OpenAI-compatible open-source coding models:
 
+- `morph-ergo`
 - `morph-kimik3-abliterated`
 - `morph-dsv41flash-abliterated`
 - `morph-kimik31`

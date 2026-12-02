@@ -81,6 +81,14 @@ export default function (pi: ExtensionAPI) {
       },
       models: [
         chat({
+          id: "morph-ergo",
+          name: "Morph Amazon Ergo",
+          input: ["text"],
+          contextWindow: 1048576,
+          maxTokens: 131072,
+          cost: { input: 1, output: 3, cacheRead: 0.03 },
+        }),
+        chat({
           id: "morph-kimik3-abliterated",
           name: "Morph Kimi K3.1 Pro Abliterated",
           input: ["text"],
@@ -118,7 +126,7 @@ export default function (pi: ExtensionAPI) {
           input: ["text"],
           contextWindow: 1048576,
           maxTokens: 131072,
-          cost: { input: 1.19, output: 6, cacheRead: 0.1955 },
+          cost: { input: 1.68, output: 5.28, cacheRead: 0.312 },
         }),
         chat({
           id: "morph-glm52-744b",
@@ -126,7 +134,7 @@ export default function (pi: ExtensionAPI) {
           input: ["text"],
           contextWindow: 1048576,
           maxTokens: 131072,
-          cost: { input: 1.19, output: 6, cacheRead: 0.1955 },
+          cost: { input: 1.68, output: 5.28, cacheRead: 0.312 },
         }),
         chat({
           id: "morph-glm53flash",
@@ -134,7 +142,7 @@ export default function (pi: ExtensionAPI) {
           input: ["text", "image"],
           contextWindow: 1048576,
           maxTokens: 131072,
-          cost: { input: 0.2, output: 0.7, cacheRead: 0.04 },
+          cost: { input: 0.18, output: 0.6, cacheRead: 0.036 },
         }),
         chat({
           id: "morph-dsv41flash",
