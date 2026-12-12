@@ -2,9 +2,13 @@
 
 [Morph](https://www.morphllm.com) provider extension for [Pi](https://pi.dev).
 
-Enables `/login morph` in Pi and exposes Morph's OpenAI-compatible open-source coding models:
+Enables `/login morph` in Pi. During online model refresh, Pi discovers tool-capable chat models from Morph's public catalog. No credentials are sent to the catalog. Listing a model does not grant access: some models, including Ergo Abliterated, require approval from Morph.
+
+Pi merges discovered models with the bundled list by ID and caches successful refreshes. Offline or on failure, the bundled models and any cached models remain available. Bundled models:
 
 - `morph-ergo`
+- `morph-ergo-abliterated`
+- `morph-qwen4-35b-a3b`
 - `morph-kimik3-abliterated`
 - `morph-dsv41flash-abliterated`
 - `morph-kimik31`
