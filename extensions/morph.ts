@@ -6,6 +6,7 @@
 
 import { createProvider, envApiKeyAuth, openAICompletionsApi } from "@earendil-works/pi-ai/compat";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
+import { fetchCatalog } from "../src/catalog.js";
 import { installMorphFooter } from "../src/footer.js";
 
 const PROVIDER_ID = "morph";
@@ -28,7 +29,7 @@ function chat(model: {
   input: ("text" | "image")[];
   contextWindow: number;
   maxTokens: number;
-  cost: { input: number; output: number; cacheRead: number };
+  cost: { input: number; output: number; cacheRead: number; cacheWrite?: number };
   reasoning?: boolean;
 }) {
   return {
@@ -45,7 +46,7 @@ function chat(model: {
       input: model.cost.input,
       output: model.cost.output,
       cacheRead: model.cost.cacheRead,
-      cacheWrite: 0,
+      cacheWrite: model.cost.cacheWrite ?? 0,
     },
     thinkingLevelMap: THINKING_LEVEL_MAP,
     compat: {
@@ -81,6 +82,7 @@ export default function (pi: ExtensionAPI) {
       auth: {
         apiKey: envApiKeyAuth("Morph API key", ["MORPH_API_KEY"]),
       },
+      fetchModels: async ({ signal }) => (await fetchCatalog(signal)).map(chat),
       models: [
         chat({
           id: "morph-ergo",
@@ -89,6 +91,22 @@ export default function (pi: ExtensionAPI) {
           contextWindow: 1048576,
           maxTokens: 131072,
           cost: { input: 1, output: 3, cacheRead: 0.03 },
+        }),
+        chat({
+          id: "morph-ergo-abliterated",
+          name: "Morph Amazon Ergo Abliterated",
+          input: ["text"],
+          contextWindow: 1048576,
+          maxTokens: 131072,
+          cost: { input: 2, output: 6, cacheRead: 0.06 },
+        }),
+        chat({
+          id: "morph-qwen4-35b-a3b",
+          name: "Morph Qwen4 35B A3B",
+          input: ["text", "image"],
+          contextWindow: 1048576,
+          maxTokens: 131072,
+          cost: { input: 0.06, output: 0.36, cacheRead: 0.003 },
         }),
         chat({
           id: "morph-kimik3-abliterated",
